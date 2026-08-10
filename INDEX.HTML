@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veille 2026 — Analyse & Automatisation avec R</title>
+<style>
+:root{
+  --bg:#f6f8fb; --card:#fff; --text:#172033; --muted:#5f6b7a;
+  --primary:#5b3df5; --primary2:#7b61ff; --border:#e5e9f0;
+  --dark:#111827; --accent:#eaf7f1; --accentText:#147a4b;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(17,24,39,.96);backdrop-filter:blur(12px);display:flex;align-items:center;justify-content:space-between;padding:14px 5%;box-shadow:0 3px 18px rgba(0,0,0,.12)}
+.logo{color:#fff;font-weight:800;font-size:1.15rem;text-decoration:none}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:flex-end}
+.nav-links a{color:#dbe2ee;text-decoration:none;font-size:.88rem}
+.nav-links a:hover{color:#fff}
+header{padding:150px 7% 90px;background:linear-gradient(135deg,#111827,#34248f,#5b3df5);color:#fff}
+.hero{max-width:1150px;margin:auto}
+.badge{display:inline-block;padding:6px 12px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.1);font-size:.85rem}
+h1{font-size:clamp(2.2rem,5vw,4.5rem);line-height:1.08;margin:20px 0}
+.hero p{max-width:850px;font-size:1.12rem;color:#e8eaff}
+.container{max-width:1150px;margin:auto;padding:65px 5%}
+section{scroll-margin-top:85px}
+h2{font-size:2rem;margin:0 0 12px}
+h3{font-size:1.25rem;margin-top:28px}
+.lead{color:var(--muted);max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;margin:25px 0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:24px;box-shadow:0 8px 28px rgba(23,32,51,.05)}
+.card h3{margin-top:0}
+.tag{display:inline-block;padding:4px 9px;border-radius:8px;background:#eeeaff;color:#4932d5;font-size:.78rem;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+th,td{padding:14px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+th{background:#f0f2f7}
+tr:last-child td{border-bottom:0}
+pre{background:#111827;color:#e7edf7;padding:20px;border-radius:14px;overflow:auto}
+code{font-family:Consolas,Monaco,monospace}
+.callout{padding:20px;border-left:5px solid var(--primary);background:#f0edff;border-radius:10px;margin:20px 0}
+.success{padding:20px;border-left:5px solid #21a366;background:var(--accent);color:var(--accentText);border-radius:10px}
+.timeline{border-left:3px solid var(--primary);margin:25px 0;padding-left:25px}
+.phase{position:relative;margin:0 0 28px}
+.phase:before{content:"";position:absolute;left:-34px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--primary)}
+ul{padding-left:22px}
+footer{background:#111827;color:#cbd5e1;padding:40px 5%;text-align:center}
+.small{font-size:.9rem;color:var(--muted)}
+@media(max-width:800px){.nav-links{display:none}header{padding-top:120px}h2{font-size:1.7rem}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#accueil">R • Data IA</a>
+  <div class="nav-links">
+    <a href="#definition">Définition</a><a href="#vue">Vue d'ensemble</a><a href="#cours">Cours</a>
+    <a href="#analyse">Analyse</a>
+    <a href="#automatisation">Automatisation</a>
+    <a href="#outils">Outils</a>
+    <a href="#ia">IA</a>
+    <a href="#metiers">Métiers</a>
+    <a href="#projet">Projet</a>
+    <a href="#plan">Plan</a>
+    <a href="#sources">Sources</a>
+  </div>
+</nav>
+
+<header id="accueil">
+<div class="hero">
+  <span class="badge">VEILLE TECHNOLOGIQUE • 10 AOÛT 2026</span>
+  <h1>Analyse & automatisation avec R</h1>
+  <p>Une veille détaillée sur l'écosystème R, les workflows reproductibles, l'automatisation des pipelines de données, la visualisation, Quarto, Shiny, SQL, Python, l'IA et les outils Posit.</p>
+</div>
+</header>
+
+<main>
+
+<section id="definition">
+<div class="container">
+<h2>1. C'est quoi R ?</h2>
+<p class="lead"><strong>R</strong> est un langage de programmation et un environnement spécialement conçu pour le calcul statistique, l'analyse de données, la visualisation et la modélisation.</p>
+<div class="grid">
+<div class="card"><h3>Définition simple</h3><p>R permet de prendre des données brutes, de les organiser, les analyser, produire des graphiques, appliquer des méthodes statistiques et automatiser des traitements.</p></div>
+<div class="card"><h3>À quoi sert R ?</h3><ul><li>Analyser des données</li><li>Faire des statistiques</li><li>Créer des visualisations</li><li>Construire des modèles</li><li>Automatiser des analyses</li><li>Créer des rapports et dashboards</li></ul></div>
+<div class="card"><h3>Qui utilise R ?</h3><p>Data Analysts, Data Scientists, statisticiens, chercheurs, économistes, biologistes, spécialistes de la santé, entreprises et équipes de recherche.</p></div>
+</div>
+<div class="callout"><strong>À retenir :</strong> R n'est pas seulement un outil pour « faire des graphiques ». C'est un environnement complet pour travailler avec les données, particulièrement puissant lorsque l'analyse statistique est importante.</div>
+</div>
+</section>
+
+<section id="cours">
+<div class="container">
+<h2>2. Mini-cours — Comprendre l'analyse et l'automatisation avec R</h2>
+
+<h3>2.1 Qu'est-ce qu'une donnée ?</h3>
+<p>Une donnée est une information qui peut être stockée et analysée : âge, prix, date, commune, nombre de ventes, note, température, etc.</p>
+<pre><code>Nom      Age     Ville       Note
+Awa      22      Abidjan     15
+Koffi    25      Bouaké      12
+Mariam   21      Abidjan     17</code></pre>
+
+<h3>2.2 Qu'est-ce que l'analyse de données ?</h3>
+<p>L'analyse de données consiste à examiner des données pour comprendre une situation, identifier des tendances, répondre à des questions et aider à prendre des décisions.</p>
+<p>On peut résumer le processus ainsi :</p>
+<pre><code>Question
+   ↓
+Collecte des données
+   ↓
+Nettoyage
+   ↓
+Exploration
+   ↓
+Analyse
+   ↓
+Visualisation
+   ↓
+Interprétation
+   ↓
+Décision</code></pre>
+
+<h3>2.3 Pourquoi nettoyer les données ?</h3>
+<p>Des données réelles peuvent contenir des doublons, des cellules vides, des fautes de saisie, des formats différents ou des valeurs impossibles. Une analyse faite sur de mauvaises données peut produire une conclusion trompeuse.</p>
+<div class="success"><strong>Principe :</strong> « Garbage in, garbage out » : si les données d'entrée sont mauvaises, les résultats risquent de l'être aussi.</div>
+
+<h3>2.4 Qu'est-ce que l'automatisation ?</h3>
+<p>L'automatisation consiste à faire exécuter automatiquement par un programme une tâche qui était auparavant réalisée manuellement et de manière répétitive.</p>
+<p><strong>Exemple :</strong> une entreprise reçoit chaque semaine un fichier de ventes. Au lieu de refaire 10 opérations manuellement, un script R peut charger le fichier, nettoyer les données, calculer les indicateurs et générer le rapport.</p>
+
+<pre><code>Fichier Excel
+     ↓
+   R
+     ↓
+Nettoyage automatique
+     ↓
+Calcul des indicateurs
+     ↓
+Graphiques
+     ↓
+Rapport
+     ↓
+Publication</code></pre>
+
+<h3>2.5 Différence entre analyse manuelle et analyse automatisée</h3>
+<table>
+<thead><tr><th>Analyse manuelle</th><th>Analyse automatisée</th></tr></thead>
+<tbody>
+<tr><td>Actions répétées par une personne</td><td>Actions exécutées par un programme</td></tr>
+<tr><td>Risque d'oublier une étape</td><td>Processus standardisé</td></tr>
+<tr><td>Plus lente sur les tâches répétitives</td><td>Plus rapide une fois le système construit</td></tr>
+<tr><td>Difficile à reproduire exactement</td><td>Facile à rejouer avec les mêmes règles</td></tr>
+<tr><td>Peut nécessiter beaucoup de copier-coller</td><td>Réduit les manipulations manuelles</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="avantages">
+<div class="container">
+<h2>3. Avantages et inconvénients de R</h2>
+<div class="grid">
+<div class="card"><h3>✅ Avantage 1 — Statistiques</h3><p>R possède un écosystème très riche pour les statistiques, l'expérimentation et la modélisation.</p></div>
+<div class="card"><h3>✅ Avantage 2 — Visualisation</h3><p>Avec ggplot2, il est possible de créer des visualisations très personnalisables et adaptées à l'analyse.</p></div>
+<div class="card"><h3>✅ Avantage 3 — Automatisation</h3><p>Des scripts et outils comme targets permettent de transformer des analyses répétitives en pipelines reproductibles.</p></div>
+<div class="card"><h3>✅ Avantage 4 — Rapports</h3><p>Quarto permet de générer des rapports à partir du code et des données, ce qui limite les copier-coller.</p></div>
+<div class="card"><h3>✅ Avantage 5 — Open source</h3><p>R est libre et dispose d'une communauté scientifique et technique importante.</p></div>
+<div class="card"><h3>✅ Avantage 6 — Écosystème</h3><p>Il existe de nombreux packages spécialisés pour des domaines allant de la statistique aux sciences appliquées.</p></div>
+</div>
+
+<h3>Les limites à connaître</h3>
+<div class="grid">
+<div class="card"><h3>⚠️ Courbe d'apprentissage</h3><p>Comprendre R, les data frames, les pipelines et l'écosystème de packages demande du temps.</p></div>
+<div class="card"><h3>⚠️ Pas idéal pour tout</h3><p>R n'est pas le meilleur choix pour tous les besoins de développement logiciel généraliste, notamment certains backends ou applications mobiles.</p></div>
+<div class="card"><h3>⚠️ Gestion des packages</h3><p>Un projet professionnel doit gérer ses dépendances et versions correctement, d'où l'intérêt d'outils comme renv.</p></div>
+<div class="card"><h3>⚠️ Performance</h3><p>Certaines opérations très lourdes peuvent nécessiter une optimisation ou l'utilisation d'autres technologies selon le contexte.</p></div>
+<div class="card"><h3>⚠️ Déploiement</h3><p>Déployer une application ou un pipeline nécessite de comprendre l'environnement, les dépendances et l'infrastructure.</p></div>
+</div>
+</div>
+</section>
+
+<section id="quand">
+<div class="container">
+<h2>4. Quand utiliser R ?</h2>
+<table>
+<thead><tr><th>Situation</th><th>R est-il pertinent ?</th><th>Pourquoi ?</th></tr></thead>
+<tbody>
+<tr><td>Analyse statistique</td><td>★★★★★</td><td>Écosystème statistique très riche.</td></tr>
+<tr><td>Exploration de données</td><td>★★★★★</td><td>Tidyverse facilite les transformations et l'exploration.</td></tr>
+<tr><td>Visualisation analytique</td><td>★★★★★</td><td>ggplot2 est particulièrement puissant.</td></tr>
+<tr><td>Rapports automatisés</td><td>★★★★★</td><td>Quarto et R permettent des documents reproductibles.</td></tr>
+<tr><td>Dashboard analytique</td><td>★★★★☆</td><td>Shiny permet de construire des applications interactives.</td></tr>
+<tr><td>Machine Learning</td><td>★★★★☆</td><td>Large choix de méthodes et packages.</td></tr>
+<tr><td>Backend généraliste</td><td>★★☆☆☆</td><td>D'autres écosystèmes sont généralement plus adaptés.</td></tr>
+<tr><td>Application mobile</td><td>★☆☆☆☆</td><td>Ce n'est pas l'objectif principal de R.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="vue">
+<div class="container">
+<h2>5. Vue d'ensemble de l'écosystème</h2>
+<p class="lead">R est particulièrement fort lorsqu'un projet combine statistiques, analyse de données, visualisation, recherche et reporting. En 2026, l'intérêt ne réside plus seulement dans l'écriture de scripts R isolés, mais dans la construction de workflows complets, reproductibles et automatisés.</p>
+<div class="grid">
+<div class="card"><span class="tag">Analyse</span><h3>Transformer les données</h3><p>Importer, nettoyer, transformer, explorer et interpréter des données issues de fichiers, bases SQL ou APIs.</p></div>
+<div class="card"><span class="tag">Automatisation</span><h3>Réduire les tâches répétitives</h3><p>Construire des pipelines qui relancent automatiquement les étapes nécessaires lorsque les données changent.</p></div>
+<div class="card"><span class="tag">Restitution</span><h3>Produire des livrables</h3><p>Générer des graphiques, rapports, dashboards et applications interactives à partir du même socle de données.</p></div>
+</div>
+<div class="callout"><strong>Idée centrale :</strong> passer de « je sais faire une analyse avec R » à « je sais concevoir un système d'analyse reproductible et automatisé ».</div>
+</div>
+</section>
+
+<section id="analyse">
+<div class="container">
+<h2>6. Analyse de données avec R</h2>
+<p class="lead">Le cœur de l'analyse repose sur la préparation des données, l'exploration, les statistiques et la visualisation.</p>
+<div class="grid">
+<div class="card"><h3>Importation</h3><p>CSV, Excel, fichiers texte, données web et sources structurées.</p><p><code>readr</code> • <code>readxl</code></p></div>
+<div class="card"><h3>Nettoyage</h3><p>Valeurs manquantes, doublons, types de variables, formats incohérents et données aberrantes.</p><p><code>dplyr</code> • <code>tidyr</code></p></div>
+<div class="card"><h3>Visualisation</h3><p>Graphiques statistiques et storytelling des données.</p><p><code>ggplot2</code> • <code>plotly</code></p></div>
+<div class="card"><h3>Statistiques</h3><p>Descriptif, corrélations, tests, régression et séries temporelles.</p></div>
+</div>
+<h3>Exemple de transformation avec dplyr</h3>
+<pre><code>library(dplyr)
+
+resultat &lt;- ventes %&gt;%
+  filter(statut == "payé") %&gt;%
+  group_by(produit) %&gt;%
+  summarise(
+    chiffre_affaires = sum(montant, na.rm = TRUE),
+    nombre_ventes = n()
+  ) %&gt;%
+  arrange(desc(chiffre_affaires))</code></pre>
+<p>Ce type de pipeline permet de rendre les transformations lisibles, réutilisables et faciles à intégrer dans un processus automatisé.</p>
+</div>
+</section>
+
+<section id="automatisation">
+<div class="container">
+<h2>7. Automatisation des workflows</h2>
+<p class="lead">L'automatisation consiste à transformer une suite d'opérations manuelles en pipeline reproductible.</p>
+<pre><code>Nouvelle donnée
+      ↓
+Importation
+      ↓
+Nettoyage
+      ↓
+Transformation
+      ↓
+Analyse statistique
+      ↓
+Visualisation
+      ↓
+Rapport / Dashboard
+      ↓
+Publication</code></pre>
+<h3>Exemple concret</h3>
+<p>Une entreprise reçoit chaque lundi un fichier Excel. Au lieu de refaire manuellement les mêmes calculs, R peut charger le fichier, appliquer les règles de nettoyage, calculer les indicateurs, produire les graphiques et générer le rapport.</p>
+<div class="grid">
+<div class="card"><h3>Avant</h3><p>Ouvrir Excel → nettoyer → calculer → copier → faire les graphiques → rédiger → envoyer.</p></div>
+<div class="card"><h3>Après</h3><p>Déposer les données → exécuter le pipeline → vérifier → publier le résultat.</p></div>
+</div>
+</div>
+</section>
+
+<section id="outils">
+<div class="container">
+<h2>8. Écosystème et outils à connaître</h2>
+<table>
+<thead><tr><th>Outil</th><th>Rôle</th><th>Priorité</th></tr></thead>
+<tbody>
+<tr><td><strong>tidyverse</strong></td><td>Écosystème pour importer, transformer et analyser les données.</td><td>★★★★★</td></tr>
+<tr><td><strong>dplyr</strong></td><td>Filtrage, agrégation, jointures et transformations.</td><td>★★★★★</td></tr>
+<tr><td><strong>ggplot2</strong></td><td>Visualisation de données.</td><td>★★★★★</td></tr>
+<tr><td><strong>SQL</strong></td><td>Interrogation et manipulation de bases de données.</td><td>★★★★★</td></tr>
+<tr><td><strong>Quarto</strong></td><td>Rapports et documents reproductibles.</td><td>★★★★☆</td></tr>
+<tr><td><strong>targets</strong></td><td>Orchestration de pipelines reproductibles.</td><td>★★★★☆</td></tr>
+<tr><td><strong>renv</strong></td><td>Gestion des dépendances et environnements R.</td><td>★★★★☆</td></tr>
+<tr><td><strong>Shiny</strong></td><td>Dashboards et applications web interactives.</td><td>★★★★☆</td></tr>
+<tr><td><strong>Positron</strong></td><td>Environnement moderne pour Data Science avec R et Python.</td><td>★★★★☆</td></tr>
+</tbody>
+</table>
+
+<h3>targets : passer du script au pipeline</h3>
+<p><code>targets</code> permet de représenter les étapes d'une analyse comme des dépendances. Une structure typique peut être :</p>
+<pre><code>data_raw
+   ↓
+clean_data
+   ↓
+analysis
+   ↓
+plots
+   ↓
+report</code></pre>
+<p>L'intérêt est d'éviter de recalculer inutilement tout le projet et de mieux suivre les dépendances entre les étapes.</p>
+
+<h3>renv : sécuriser la reproductibilité</h3>
+<p>Un projet professionnel doit pouvoir être repris sur une autre machine sans dépendre d'un environnement installé « au hasard ». <code>renv</code> aide à figer les dépendances du projet.</p>
+
+<h3>Quarto : générer des rapports</h3>
+<p>Quarto permet de combiner texte, code, tableaux et graphiques dans un même document. Le rapport peut être régénéré lorsque les données évoluent.</p>
+
+<h3>Shiny : transformer l'analyse en application</h3>
+<p>Avec Shiny, une analyse peut devenir un dashboard interactif : filtres, indicateurs, graphiques et tableaux peuvent être pilotés par l'utilisateur.</p>
+</div>
+</section>
+
+<section id="data">
+<div class="container">
+<h2>9. R + SQL + APIs + données d'entreprise</h2>
+<p>Dans un environnement professionnel, les données ne sont pas toujours dans un CSV. Elles peuvent être stockées dans MySQL, PostgreSQL, SQL Server ou d'autres systèmes.</p>
+<pre><code>Base SQL / API
+      ↓
+      R
+      ↓
+Nettoyage & transformation
+      ↓
+Analyse
+      ↓
+Quarto / Shiny
+      ↓
+Utilisateur / décision</code></pre>
+<p>La combinaison <strong>R + SQL</strong> est donc particulièrement pertinente pour un profil Data Analyst. Les APIs permettent quant à elles d'alimenter automatiquement les pipelines avec des données externes.</p>
+</div>
+</section>
+
+<section id="ia">
+<div class="container">
+<h2>10. R et intelligence artificielle</h2>
+<p class="lead">L'IA modifie progressivement la manière de produire et d'explorer du code. L'intérêt professionnel n'est cependant pas de laisser l'IA décider seule, mais de l'utiliser comme accélérateur tout en validant les résultats.</p>
+<pre><code>Question métier
+      ↓
+Assistant IA
+      ↓
+Proposition de code
+      ↓
+R / Python
+      ↓
+Analyse
+      ↓
+Validation humaine
+      ↓
+Résultat</code></pre>
+<div class="success"><strong>Règle professionnelle :</strong> l'IA peut accélérer la génération et l'exploration, mais les hypothèses statistiques, les transformations et les conclusions doivent être contrôlées.</div>
+<h3>Positron et IA</h3>
+<p>Positron est à surveiller car il vise un environnement Data Science moderne réunissant R et Python. L'écosystème Posit développe également des fonctionnalités d'assistance IA intégrées aux workflows.</p>
+</div>
+</section>
+
+<section id="comparaison">
+<div class="container">
+<h2>11. R vs Python : faut-il choisir ?</h2>
+<table>
+<thead><tr><th>Besoin</th><th>R</th><th>Python</th></tr></thead>
+<tbody>
+<tr><td>Statistiques</td><td>Excellent</td><td>Excellent</td></tr>
+<tr><td>Visualisation analytique</td><td>Excellent</td><td>Très bon</td></tr>
+<tr><td>Data Analysis</td><td>Excellent</td><td>Excellent</td></tr>
+<tr><td>Machine Learning</td><td>Très bon</td><td>Excellent</td></tr>
+<tr><td>IA / Deep Learning</td><td>Bon</td><td>Excellent</td></tr>
+<tr><td>Backend généraliste</td><td>Limité</td><td>Excellent</td></tr>
+<tr><td>Rapports statistiques</td><td>Excellent</td><td>Très bon</td></tr>
+<tr><td>Dashboards</td><td>Excellent avec Shiny</td><td>Excellent avec plusieurs frameworks</td></tr>
+</tbody>
+</table>
+<div class="callout"><strong>Stratégie recommandée :</strong> ne pas opposer R et Python. Utiliser Python pour les domaines où il est fort, R pour l'analyse statistique et la visualisation lorsque cela apporte un avantage, et SQL comme langage central d'accès aux données.</div>
+</div>
+</section>
+
+<section id="metiers">
+<div class="container">
+<h2>12. Métiers et compétences</h2>
+<div class="grid">
+<div class="card"><h3>Data Analyst</h3><p>Analyse, reporting, visualisation, SQL, statistiques et communication des résultats.</p></div>
+<div class="card"><h3>Data Scientist</h3><p>Statistiques, machine learning, expérimentation, modélisation et interprétation.</p></div>
+<div class="card"><h3>Data Engineer orienté analytics</h3><p>Pipelines, bases de données, orchestration, qualité et automatisation des flux.</p></div>
+<div class="card"><h3>BI / Reporting</h3><p>Indicateurs, dashboards, automatisation des rapports et aide à la décision.</p></div>
+</div>
+<h3>Stack professionnelle recommandée</h3>
+<pre><code>R
+├── tidyverse
+├── ggplot2
+├── statistiques
+├── Quarto
+├── targets
+├── renv
+└── Shiny
+
++
+SQL
++
+Python
++
+Git / GitHub
++
+APIs
++
+IA</code></pre>
+</div>
+</section>
+
+<section id="projet">
+<div class="container">
+<h2>13. Projet portfolio recommandé</h2>
+<p class="lead"><strong>Automated Data Intelligence Dashboard</strong> : un projet évolutif qui démontre l'analyse, l'automatisation, la visualisation, les bases de données et éventuellement l'IA.</p>
+<div class="timeline">
+<div class="phase"><h3>Version 1 — Analyse</h3><p>Importer un fichier Excel/CSV, nettoyer les données, calculer les indicateurs et produire des graphiques.</p></div>
+<div class="phase"><h3>Version 2 — SQL</h3><p>Remplacer ou compléter le fichier par une base MySQL/PostgreSQL et récupérer les données avec SQL.</p></div>
+<div class="phase"><h3>Version 3 — Quarto</h3><p>Générer automatiquement un rapport contenant les indicateurs, tableaux, graphiques et interprétations.</p></div>
+<div class="phase"><h3>Version 4 — targets + renv</h3><p>Transformer l'analyse en pipeline reproductible et gérer les dépendances du projet.</p></div>
+<div class="phase"><h3>Version 5 — Shiny</h3><p>Créer un dashboard interactif permettant de filtrer et explorer les données.</p></div>
+<div class="phase"><h3>Version 6 — Machine Learning</h3><p>Ajouter une prédiction ou une classification pertinente pour le problème métier.</p></div>
+<div class="phase"><h3>Version 7 — IA</h3><p>Ajouter une couche d'assistance ou d'interprétation, avec validation humaine des résultats.</p></div>
+</div>
+</div>
+</section>
+
+<section id="plan">
+<div class="container">
+<h2>14. Plan d'apprentissage sur 12 semaines</h2>
+<table>
+<thead><tr><th>Période</th><th>Objectif</th><th>Compétences</th></tr></thead>
+<tbody>
+<tr><td>Semaines 1–2</td><td>Fondamentaux R</td><td>Variables, structures, fonctions, conditions, boucles.</td></tr>
+<tr><td>Semaines 3–4</td><td>Tidyverse</td><td>dplyr, tidyr, importation, nettoyage.</td></tr>
+<tr><td>Semaines 5–6</td><td>Visualisation</td><td>ggplot2, exploration, storytelling.</td></tr>
+<tr><td>Semaines 7–8</td><td>Statistiques + SQL</td><td>Corrélation, régression, tests, requêtes SQL.</td></tr>
+<tr><td>Semaines 9–10</td><td>Automatisation</td><td>targets, renv, scripts et workflows.</td></tr>
+<tr><td>Semaine 11</td><td>Restitution</td><td>Quarto + Shiny.</td></tr>
+<tr><td>Semaine 12</td><td>Portfolio</td><td>Projet complet, GitHub, README, démonstration.</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="strategie">
+<div class="container">
+<h2>15. Analyse stratégique</h2>
+<div class="grid">
+<div class="card"><h3>À apprendre en priorité</h3><p><strong>R + tidyverse + ggplot2 + statistiques + SQL.</strong></p></div>
+<div class="card"><h3>À ajouter ensuite</h3><p><strong>Quarto + targets + renv + Shiny + APIs.</strong></p></div>
+<div class="card"><h3>À surveiller</h3><p><strong>Positron + IA dans les workflows Data + automatisation cloud.</strong></p></div>
+</div>
+<p>Le positionnement le plus intéressant n'est pas « connaître R », mais savoir <strong>concevoir un pipeline d'analyse automatisé de la donnée brute jusqu'au dashboard ou rapport</strong>.</p>
+</div>
+</section>
+
+<section id="sources">
+<div class="container">
+<h2>16. Sources et ressources officielles</h2>
+<ul>
+<li><a href="https://www.r-project.org/" target="_blank" rel="noopener">R Project</a> — langage et environnement statistique.</li>
+<li><a href="https://www.tidyverse.org/" target="_blank" rel="noopener">Tidyverse</a> — écosystème d'analyse de données.</li>
+<li><a href="https://ggplot2.tidyverse.org/" target="_blank" rel="noopener">ggplot2</a> — visualisation.</li>
+<li><a href="https://docs.posit.co/" target="_blank" rel="noopener">Posit Documentation</a> — RStudio, Positron, Quarto, Shiny et autres outils.</li>
+<li><a href="https://positron.posit.co/" target="_blank" rel="noopener">Positron</a> — environnement Data Science R/Python.</li>
+<li><a href="https://quarto.org/" target="_blank" rel="noopener">Quarto</a> — publication et rapports reproductibles.</li>
+<li><a href="https://books.ropensci.org/targets/" target="_blank" rel="noopener">The {targets} R package user manual</a> — pipelines reproductibles.</li>
+<li><a href="https://rstudio.github.io/renv/" target="_blank" rel="noopener">renv</a> — gestion des dépendances.</li>
+<li><a href="https://shiny.posit.co/" target="_blank" rel="noopener">Shiny</a> — applications web interactives.</li>
+</ul>
+<p class="small">Cette page est une synthèse de veille. Les outils et fonctionnalités évoluent rapidement : consulter les documentations officielles avant d'adopter une technologie dans un projet de production.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p><strong>Veille 2026 — Analyse & Automatisation avec R</strong></p>
+<p>R • Data Analysis • Automation • SQL • Python • IA • Reproductibilité</p>
+</footer>
+
+</body>
+</html>
